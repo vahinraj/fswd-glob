@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expense Tracker Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-icon"><i class="fa-solid fa-wallet"></i></span>
+        <div>
+          <strong>Spendwise</strong>
+          <small>Expense dashboard</small>
+        </div>
+      </div>
+
+      <nav class="nav-list" aria-label="Primary navigation">
+        <a class="active" href="#overview"><i class="fa-solid fa-chart-pie"></i> Overview</a>
+        <a href="#expenses"><i class="fa-solid fa-receipt"></i> Expenses</a>
+        <a href="#analytics"><i class="fa-solid fa-chart-column"></i> Analytics</a>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar" id="overview">
+        <div>
+          <p class="eyebrow">Personal finance</p>
+          <h1>Expense Tracker</h1>
+        </div>
+        <div class="date-chip">
+          <i class="fa-regular fa-calendar"></i>
+          <span id="todayLabel">Today</span>
+        </div>
+      </header>
+
+      <section class="summary-grid" aria-label="Expense summary">
+        <article class="summary-card">
+          <div>
+            <p>Total Expenses</p>
+            <h2 id="totalAmount">$0.00</h2>
+          </div>
+          <span class="metric-icon soft-blue"><i class="fa-solid fa-sack-dollar"></i></span>
+        </article>
+        <article class="summary-card">
+          <div>
+            <p>Transactions</p>
+            <h2 id="transactionCount">0</h2>
+          </div>
+          <span class="metric-icon soft-green"><i class="fa-solid fa-arrow-right-arrow-left"></i></span>
+        </article>
+        <article class="summary-card">
+          <div>
+            <p>Highest Expense</p>
+            <h2 id="highestExpense">$0.00</h2>
+          </div>
+          <span class="metric-icon soft-coral"><i class="fa-solid fa-arrow-trend-up"></i></span>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel form-panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">New record</p>
+              <h2>Add Expense</h2>
+            </div>
+          </div>
+
+          <form id="expenseForm" novalidate>
+            <div class="field-group">
+              <label for="title">Title</label>
+              <input type="text" id="title" placeholder="e.g. Office lunch" autocomplete="off">
+            </div>
+
+            <div class="form-row">
+              <div class="field-group">
+                <label for="amount">Amount</label>
+                <input type="number" id="amount" min="0.01" step="0.01" placeholder="0.00">
+              </div>
+              <div class="field-group">
+                <label for="date">Date</label>
+                <input type="date" id="date">
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="category">Category</label>
+              <select id="category">
+                <option value="">Select category</option>
+                <option value="Food">Food</option>
+                <option value="Transport">Transport</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Bills">Bills</option>
+                <option value="Health">Health</option>
+                <option value="Entertainment">Entertainment</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <p class="form-error" id="formError" aria-live="polite"></p>
+
+            <button class="primary-button" type="submit">
+              <i class="fa-solid fa-plus"></i>
+              Add Expense
+            </button>
+          </form>
+        </article>
+
+        <article class="panel expenses-panel" id="expenses">
+          <div class="section-heading with-actions">
+            <div>
+              <p class="eyebrow">Records</p>
+              <h2>Expense List</h2>
+            </div>
+            <span class="result-count" id="resultCount">0 items</span>
+          </div>
+
+          <div class="controls">
+            <div class="search-box">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input type="search" id="searchInput" placeholder="Search by title">
+            </div>
+
+            <select id="filterCategory" aria-label="Filter by category">
+              <option value="All">All categories</option>
+              <option value="Food">Food</option>
+              <option value="Transport">Transport</option>
+              <option value="Shopping">Shopping</option>
+              <option value="Bills">Bills</option>
+              <option value="Health">Health</option>
+              <option value="Entertainment">Entertainment</option>
+              <option value="Other">Other</option>
+            </select>
+
+            <select id="sortSelect" aria-label="Sort expenses">
+              <option value="date-desc">Date: newest</option>
+              <option value="date-asc">Date: oldest</option>
+              <option value="amount-desc">Amount: high to low</option>
+              <option value="amount-asc">Amount: low to high</option>
+            </select>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Title</th>
+                  <th>Category</th>
+                  <th>Date</th>
+                  <th class="align-right">Amount</th>
+                  <th class="align-right">Action</th>
+                </tr>
+              </thead>
+              <tbody id="expenseTable"></tbody>
+            </table>
+
+            <div class="empty-state" id="emptyState">
+              <span><i class="fa-regular fa-folder-open"></i></span>
+              <h3>No expenses found</h3>
+              <p>Add a new expense or adjust your filters to see records here.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="chart-grid" id="analytics">
+        <article class="panel chart-panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Categories</p>
+              <h2>Spending Distribution</h2>
+            </div>
+          </div>
+          <div class="chart-box">
+            <canvas id="categoryChart"></canvas>
+          </div>
+        </article>
+
+        <article class="panel chart-panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Timeline</p>
+              <h2>Expenses Over Time</h2>
+            </div>
+          </div>
+          <div class="chart-box">
+            <canvas id="timeChart"></canvas>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
